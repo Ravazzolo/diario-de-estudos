@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de estudos</title>
+    <link rel="stylesheet" href="principal.css">
+</head>
+<body>
+    <header>
+        <h1>Diário de estudos</h1>
+        <nav>
+            <ul>
+                <li class="dropdown"><a href="index.html">Home</a></li>
+                <li class="dropdown"><a href="anotacoes.html">Anotações</a></li>
+                <li class="dropdown"><a href="relatorio.html">Relatório de estudos</a></li>
+                <li class="dropdown"><a href="planejamento.html">Planejamento</a></li>
+                <li class="dropdown"><a href="desempenho.html">Desempenho</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container desempenho-container">
+        <h2>Seu Desempenho</h2>
+
+        <!-- 3. TAXA DE ASSIDUIDADE E METAS CONCLUÍDAS -->
+        <section class="desempenho-topo-grid">
+            <div class="card stat-card">
+                <span class="label-suave">Dias estudados no mês</span>
+                <strong id="stat-dias-mes" class="stat-valor">0 dias</strong>
+                <small id="stat-assiduidade-pct">0% de assiduidade</small>
+            </div>
+
+            <div class="card stat-card">
+                <span class="label-suave">Metas concluídas</span>
+                <strong id="stat-metas-pct" class="stat-valor">0%</strong>
+                <small id="stat-metas-detalhe">0 de 0 tarefas marcadas</small>
+            </div>
+
+            <div class="card stat-card">
+                <span class="label-suave">Total acumulado</span>
+                <strong id="stat-horas-total" class="stat-valor">0h 00min</strong>
+                <small id="stat-semanas-info">Somando todos os relatórios</small>
+            </div>
+        </section>
+
+        <!-- 1. GRÁFICO DE HORAS POR SEMANA -->
+        <section class="card desempenho-secao">
+            <div class="secao-header">
+                <h3>Horas por Semana (Últimas 6 semanas)</h3>
+            </div>
+            <div id="grafico-semanas" class="grafico-barras-container">
+                <!-- As barras serão geradas pelo JS -->
+            </div>
+        </section>
+
+        <!-- 2. DISTRIBUIÇÃO DE TEMPO POR MATÉRIA -->
+        <section class="card desempenho-secao">
+            <div class="secao-header">
+                <h3>Distribuição de Tempo por Matéria</h3>
+            </div>
+            <div id="grafico-materias" class="materias-barras-container">
+                <!-- As barras horizontais serão geradas pelo JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

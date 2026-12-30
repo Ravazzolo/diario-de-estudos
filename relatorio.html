@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de estudos</title>
+    <link rel="stylesheet" href="principal.css">
+</head>
+<body>
+    <header>
+        <h1>Diário de estudos</h1>
+        <nav>
+            <ul>
+                <li class="dropdown"><a href="index.html">Home</a></li>
+                <li class="dropdown"><a href="anotacoes.html">Anotações</a></li>
+                <li class="dropdown"><a href="relatorio.html">Relatório de estudos</a></li>
+                <li class="dropdown"><a href="planejamento.html">Planejamento</a></li>
+                <li class="dropdown"><a href="desempenho.html">Desempenho</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container-relatorio">
+        <section class="card-formulario">
+            <h2>Relatório do Dia</h2>
+            <p class="subtitulo">Registre o que você estudou hoje para atualizar seu ciclo e revisões.</p>
+
+            <form id="form-relatorio">
+                <div class="campo">
+                    <label for="data-estudo">Data</label>
+                    <input type="date" id="data-estudo" name="data" required>
+                </div>
+
+                <div class="campo-duplo">
+                    <div class="campo">
+                        <label for="materia">Matéria</label>
+                        <input type="text" id="materia" name="materia" placeholder="Ex.: Matemática" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tempo">Tempo estudado (min)</label>
+                        <input type="number" id="tempo" name="tempo" min="1" placeholder="Ex.: 60" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="topico">Tópico / Assunto</label>
+                    <input type="text" id="topico" name="topico" placeholder="Ex.: Funções quadráticas" required>
+                </div>
+
+                <div class="campo">
+                    <label for="urgencia">Urgência de revisão</label>
+                    <select id="urgencia" name="urgencia" required>
+                        <option value="baixa">Baixa (dominei bem)</option>
+                        <option value="media" selected>Média (revisar em alguns dias)</option>
+                        <option value="alta">Alta (preciso rever logo)</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="anotacoes">Anotações para o próximo estudo</label>
+                    <textarea id="anotacoes" name="anotacoes" rows="4" placeholder="Dúvidas, pontos de atenção ou onde parou..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-salvar">Salvar Relatório</button>
+            </form>
+        </section>
+
+        <!-- Aqui embaixo o JS vai listar os registros salvos do dia -->
+        <section class="lista-registros">
+            <div class="cabecalho-lista">
+                <h3>Estudado hoje</h3>
+                <span id="total-dia">Total: 0 min</span>
+            </div>
+            <div id="registros-container"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de estudos</title>
+    <link rel="stylesheet" href="principal.css">
+</head>
+
+<body>
+    <header>
+        <h1>Diário de estudos</h1>
+        <nav>
+            <ul>
+                <li class="dropdown"><a href="index.html">Home</a></li>
+                <li class="dropdown"><a href="anotacoes.html">Anotações</a></li>
+                <li class="dropdown"><a href="relatorio.html">Relatório de estudos</a></li>
+                <li class="dropdown"><a href="planejamento.html">Planejamento</a></li>
+                <li class="dropdown"><a href="desempenho.html">Desempenho</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container home-container">
+        <!-- LINHA SUPERIOR: STREAK, TEMPO E ACESSO RÁPIDO -->
+        <section class="home-topo-grid">
+            <!-- Card de Streak -->
+            <div class="card home-card streak-card">
+                <img id="streak-img" src="assets/fogo-apagado.png" alt="Ícone de ofensiva" class="streak-icone">
+                <div class="streak-info">
+                    <span class="label-suave">Ofensiva atual</span>
+                    <div class="streak-numero-linha">
+                        <strong id="streak-count">0</strong>
+                        <span>dias</span>
+                    </div>
+                    <small id="streak-status">Registre um estudo para acender</small>
+                </div>
+            </div>
+
+            <!-- Card de Tempo Estudado Hoje -->
+            <div class="card home-card tempo-card">
+                <span class="label-suave">Estudado hoje</span>
+                <strong id="tempo-hoje" class="tempo-destaque">0h 00min</strong>
+                <small id="data-hoje-label"></small>
+            </div>
+
+            <!-- Card de Acesso Rápido -->
+            <div class="card home-card atalhos-card">
+                <span class="label-suave">Acesso rápido</span>
+                <div class="atalhos-botoes">
+                    <a href="relatorio.html" class="btn-primario btn-atalho">+ Novo Relatório</a>
+                    <a href="anotacoes.html" class="btn-secundario btn-atalho">+ Nova Anotação</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOCO DO DIA (CHECKLIST DO PLANEJAMENTO) -->
+        <section class="card home-section">
+            <div class="foco-topo">
+                <h2>Foco do Dia</h2>
+                <div class="seletor-dia-ciclo">
+                    <label for="select-dia-ciclo">Dia do ciclo:</label>
+                    <select id="select-dia-ciclo"></select>
+                </div>
+            </div>
+
+            <div id="foco-lista-container" class="foco-lista">
+                <!-- Os checkboxes do planejamento serão gerados aqui pelo JS -->
+            </div>
+        </section>
+
+        <!-- CALENDÁRIO MENSAL + DETALHES DO DIA -->
+        <section class="calendario-layout">
+            <div class="card calendario-card">
+                <div class="calendario-header">
+                    <button type="button" id="btn-mes-anterior" class="btn-nav-cal">&lt;</button>
+                    <h2 id="calendario-mes-ano"></h2>
+                    <button type="button" id="btn-mes-proximo" class="btn-nav-cal">&gt;</button>
+                </div>
+
+                <div class="calendario-dias-semana">
+                    <span>Dom</span>
+                    <span>Seg</span>
+                    <span>Ter</span>
+                    <span>Qua</span>
+                    <span>Qui</span>
+                    <span>Sex</span>
+                    <span>Sáb</span>
+                </div>
+
+                <div id="calendario-grid" class="calendario-grid">
+                    <!-- Os dias do mês serão gerados pelo JS -->
+                </div>
+            </div>
+
+            <!-- Painel fixo com o resumo do dia clicado -->
+            <aside class="card detalhe-dia-card">
+                <h3 id="detalhe-dia-titulo">Selecione um dia</h3>
+                <div id="detalhe-dia-conteudo" class="detalhe-conteudo">
+                    <p class="texto-vazio">Clique em qualquer data do calendário para ver o relatório, anotações e
+                        checklist daquele dia.</p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

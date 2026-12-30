@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de estudos</title>
+    <link rel="stylesheet" href="principal.css">
+</head>
+
+<body>
+    <header>
+        <h1>Diário de estudos</h1>
+        <nav>
+            <ul>
+                <li class="dropdown"><a href="index.html">Home</a></li>
+                <li class="dropdown"><a href="anotacoes.html">Anotações</a></li>
+                <li class="dropdown"><a href="relatorio.html">Relatório de estudos</a></li>
+                <li class="dropdown"><a href="planejamento.html">Planejamento</a></li>
+                <li class="dropdown"><a href="desempenho.html">Desempenho</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <div class="planejamento-topo">
+            <h2>Planejamento do Ciclo</h2>
+            <button type="button" id="btn-editar-planejamento" class="btn-secundario" style="display: none;">
+                Editar Planejamento
+            </button>
+        </div>
+
+        <!-- MODO EDIÇÃO -->
+        <section id="planejamento-edicao" class="card">
+            <div class="campo-grupo">
+                <label for="qtd-dias">Quantidade de dias/sessões no ciclo:</label>
+                <input type="number" id="qtd-dias" min="1" max="30" value="5">
+            </div>
+
+            <form id="form-planejamento">
+                <div id="dias-inputs-container" class="dias-grid">
+                    <!-- Os blocos de Dia 1, Dia 2... serão gerados pelo JS -->
+                </div>
+
+                <div class="botoes-acao">
+                    <button type="submit" class="btn-primario">Salvar Planejamento</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- MODO VISUALIZAÇÃO -->
+        <section id="planejamento-visualizacao" style="display: none;">
+            <div id="dias-cards-container" class="dias-grid">
+                <!-- Os cards salvos serão exibidos aqui pelo JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

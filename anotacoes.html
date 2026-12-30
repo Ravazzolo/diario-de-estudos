@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de estudos</title>
+    <link rel="stylesheet" href="principal.css">
+</head>
+
+<body>
+    <header>
+        <h1>Diário de estudos</h1>
+        <nav>
+            <ul>
+                <li class="dropdown"><a href="index.html">Home</a></li>
+                <li class="dropdown"><a href="anotacoes.html">Anotações</a></li>
+                <li class="dropdown"><a href="relatorio.html">Relatório de estudos</a></li>
+                <li class="dropdown"><a href="planejamento.html">Planejamento</a></li>
+                <li class="dropdown"><a href="desempenho.html">Desempenho</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container-anotacoes">
+        <section class="card-formulario">
+            <h2>Anotações de Estudo</h2>
+            <p class="subtitulo">Grave reflexões para o seu dia a dia ou pontos específicos de uma matéria.</p>
+
+            <form id="form-anotacao">
+                <div class="campo">
+                    <label for="tipo-anotacao">Tipo de Anotação</label>
+                    <select id="tipo-anotacao" name="tipo">
+                        <option value="geral">Geral (Reflexão / Planejamento)</option>
+                        <option value="especifica">Específica (Foco em Matéria)</option>
+                    </select>
+                </div>
+
+                <!-- Este campo de matéria aparece/some dependendo da sua escolha -->
+                <div class="campo" id="campo-materia-container" style="display: none;">
+                    <label for="anotacao-materia">Matéria</label>
+                    <input type="text" id="anotacao-materia" name="materia" placeholder="Ex.: Física">
+                </div>
+
+                <div class="campo">
+                    <label for="titulo-anotacao">Título / Assunto</label>
+                    <input type="text" id="titulo-anotacao" name="titulo" placeholder="Ex.: Onde errei nos exercícios"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="conteudo-anotacao">Sua Anotação</label>
+                    <textarea id="conteudo-anotacao" name="conteudo" rows="6"
+                        placeholder="Escreva suas ideias, dúvidas ou o que precisa mudar..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-salvar">Salvar Anotação</button>
+            </form>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
